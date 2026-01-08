@@ -1,0 +1,112 @@
+{% extends 'users/userbase.html' %}
+{% load static %}
+{% block contents %}
+
+<style>
+    .dashboard-card {
+        background-color: var(--surface-color);
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        border: 1px solid var(--border-color);
+        margin-bottom: 30px;
+    }
+
+    .welcome-title {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--primary-color);
+        margin-bottom: 10px;
+    }
+
+    .welcome-text {
+        color: var(--muted-text);
+        font-size: 1rem;
+    }
+
+    .info-card {
+        background-color: #f9fbfe;
+        border-left: 4px solid var(--primary-color);
+        padding: 20px;
+        border-radius: 8px;
+        height: 100%;
+    }
+
+    .info-icon {
+        font-size: 2.2rem;
+        color: var(--primary-color);
+        margin-bottom: 12px;
+    }
+
+    .info-title {
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 6px;
+    }
+
+    .info-text {
+        color: var(--muted-text);
+        font-size: 0.95rem;
+    }
+</style>
+
+<div class="container-fluid">
+
+    <!-- WELCOME SECTION -->
+    <div class="dashboard-card">
+        <div class="welcome-title">
+            <i class="fas fa-user-md me-2"></i> Welcome to Kidney Diagnosis Portal
+        </div>
+        <p class="welcome-text">
+            This system allows users to upload CT scan images and obtain
+            deep learning–based kidney abnormality classification results.
+        </p>
+    </div>
+
+    <!-- INFORMATION CARDS -->
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+
+        <div class="col">
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-x-ray"></i>
+                </div>
+                <div class="info-title">CT Image Analysis</div>
+                <div class="info-text">
+                    Upload kidney CT scan images for automatic classification
+                    using a YOLOv8 deep learning model.
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="info-title">AI-Based Classification</div>
+                <div class="info-text">
+                    The system classifies CT images into Normal, Cyst, Tumor,
+                    or Stone categories with confidence scores.
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <div class="info-title">Reliable Results</div>
+                <div class="info-text">
+                    Results are generated using a trained deep learning model
+                    to assist in early kidney abnormality detection.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

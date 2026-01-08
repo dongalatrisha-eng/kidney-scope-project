@@ -1,0 +1,182 @@
+{% extends 'admins/adminbase.html' %}
+{% load static %}
+{% block contents %}
+
+<style>
+    .dashboard-header {
+        margin-bottom: 30px;
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: 10px;
+    }
+
+    .dashboard-header h2 {
+        color: var(--primary-color);
+        font-weight: 800;
+        font-size: 1.8rem;
+    }
+
+    /* KPI Cards */
+    .metric-card {
+        background-color: var(--surface-color);
+        border-radius: 12px;
+        padding: 24px;
+        border-left: 5px solid var(--primary-color);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        transition: transform 0.3s ease;
+        height: 100%;
+    }
+
+    .metric-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .metric-icon {
+        font-size: 2.4rem;
+        margin-right: 18px;
+        color: var(--primary-color);
+    }
+
+    .metric-value {
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: var(--text-color);
+    }
+
+    .metric-label {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--muted-text);
+        text-transform: uppercase;
+    }
+
+    /* Activity Panel */
+    .activity-panel {
+        background-color: var(--surface-color);
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        margin-top: 40px;
+        border: 1px solid var(--border-color);
+    }
+
+    .activity-panel h3 {
+        color: var(--primary-color);
+        font-weight: 700;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 10px;
+    }
+
+    .log-item {
+        display: flex;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px dashed var(--border-color);
+    }
+
+    .log-item:last-child {
+        border-bottom: none;
+    }
+
+    .log-icon {
+        font-size: 1rem;
+        margin-right: 15px;
+        color: var(--primary-color);
+    }
+
+    .log-text {
+        flex-grow: 1;
+        font-size: 0.95rem;
+        color: var(--text-color);
+    }
+
+    .log-time {
+        font-size: 0.8rem;
+        color: var(--muted-text);
+    }
+</style>
+
+<div class="container-fluid">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+        <h2><i class="fas fa-chart-line me-2"></i> Admin System Overview</h2>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+
+        <div class="col">
+            <div class="metric-card d-flex align-items-center">
+                <i class="fas fa-users metric-icon"></i>
+                <div>
+                    <div class="metric-value">10</div>
+                    <div class="metric-label">Registered Users</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="metric-card d-flex align-items-center" style="border-left-color:#4caf50;">
+                <i class="fas fa-images metric-icon" style="color:#4caf50;"></i>
+                <div>
+                    <div class="metric-value">1,669</div>
+                    <div class="metric-label">CT Images</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="metric-card d-flex align-items-center" style="border-left-color:#ff9800;">
+                <i class="fas fa-brain metric-icon" style="color:#ff9800;"></i>
+                <div>
+                    <div class="metric-value">YOLOv8</div>
+                    <div class="metric-label">Active Model</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="metric-card d-flex align-items-center" style="border-left-color:#e53935;">
+                <i class="fas fa-percentage metric-icon" style="color:#e53935;"></i>
+                <div>
+                    <div class="metric-value">99.8%</div>
+                    <div class="metric-label">Model Accuracy</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ACTIVITY LOG -->
+    <div class="activity-panel">
+        <h3><i class="fas fa-history me-2"></i> Recent System Activity</h3>
+
+        <div class="log-item">
+            <i class="fas fa-check-circle log-icon"></i>
+            <span class="log-text">YOLOv8 model training completed successfully.</span>
+            <span class="log-time">10 minutes ago</span>
+        </div>
+
+        <div class="log-item">
+            <i class="fas fa-upload log-icon"></i>
+            <span class="log-text">New CT kidney dataset uploaded by Admin.</span>
+            <span class="log-time">1 hour ago</span>
+        </div>
+
+        <div class="log-item">
+            <i class="fas fa-user-plus log-icon"></i>
+            <span class="log-text">New user registered (Radiologist).</span>
+            <span class="log-time">2 hours ago</span>
+        </div>
+
+        <div class="log-item">
+            <i class="fas fa-search log-icon"></i>
+            <span class="log-text">Multiple CT image predictions performed.</span>
+            <span class="log-time">Today</span>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block contents %}
+
+<style>
+    :root {
+        --bg-light: #f4f7fb;
+        --card-bg: #ffffff;
+        --primary: #1976d2;
+        --secondary: #4caf50;
+        --text-main: #263238;
+        --text-muted: #607d8b;
+        --border-light: #e0e6ed;
+    }
+
+    body {
+        background-color: var(--bg-light);
+    }
+
+    .hero {
+        min-height: calc(100vh - 100px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 50px 20px;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 15px;
+    }
+
+    .hero-subtitle {
+        font-size: 1.3rem;
+        color: var(--text-main);
+        max-width: 850px;
+        margin-bottom: 35px;
+        line-height: 1.6;
+    }
+
+    .cta-buttons a {
+        padding: 12px 26px;
+        font-size: 1.05rem;
+        border-radius: 6px;
+        text-decoration: none;
+        margin: 8px;
+        display: inline-block;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+        background-color: var(--primary);
+        color: #fff;
+        border: none;
+    }
+
+    .btn-primary:hover {
+        background-color: #125aa0;
+        transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+        background-color: transparent;
+        border: 2px solid var(--primary);
+        color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+        background-color: var(--primary);
+        color: #fff;
+        transform: translateY(-2px);
+    }
+
+    .feature-section {
+        margin-top: 60px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        max-width: 1100px;
+        width: 100%;
+    }
+
+    .feature-card {
+        background-color: var(--card-bg);
+        padding: 28px;
+        border-radius: 10px;
+        border: 1px solid var(--border-light);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .feature-icon {
+        font-size: 2.4rem;
+        color: var(--primary);
+        margin-bottom: 12px;
+    }
+
+    .feature-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-main);
+        margin-bottom: 8px;
+    }
+
+    .feature-text {
+        font-size: 1rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+    }
+</style>
+
+<div class="hero">
+
+    <div class="hero-title">
+        Kidney Abnormality Detection System
+    </div>
+
+    <div class="hero-subtitle">
+        An intelligent medical imaging system that uses deep learning (YOLOv8)
+        to accurately classify kidney abnormalities from CT scan images into
+        Normal, Cyst, Tumor, and Stone categories.
+    </div>
+
+    <div class="cta-buttons">
+        <a href="{% url 'UserRegisterForm' %}" class="btn-primary">
+            <i class="fas fa-user-plus me-2"></i> Register
+        </a>
+
+        <a href="{% url 'UserLogin' %}" class="btn-secondary">
+            <i class="fas fa-sign-in-alt me-2"></i> Login
+        </a>
+    </div>
+
+    <div class="feature-section">
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-brain"></i>
+            </div>
+            <div class="feature-title">Deep Learning–Based Analysis</div>
+            <div class="feature-text">
+                Utilizes the YOLOv8 architecture with transfer learning to
+                automatically analyze CT images and detect kidney abnormalities
+                with high accuracy.
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-x-ray"></i>
+            </div>
+            <div class="feature-title">CT Scan Image Classification</div>
+            <div class="feature-text">
+                Processes abdominal CT scan images and classifies them into
+                multiple kidney conditions, supporting early diagnosis and
+                clinical decision-making.
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-user-md"></i>
+            </div>
+            <div class="feature-title">Clinical Decision Support</div>
+            <div class="feature-text">
+                Provides confidence-based prediction results to assist doctors
+                and healthcare professionals in reliable and timely diagnosis.
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

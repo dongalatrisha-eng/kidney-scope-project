@@ -1,0 +1,44 @@
+{% extends 'admins/adminbase.html' %}
+{% block contents %}
+
+<div class="form-container">
+
+    <h3 class="mb-3 text-primary">
+        <i class="fas fa-database me-2"></i> Dataset Overview
+    </h3>
+
+    <p class="text-muted">
+        Class-wise distribution of kidney CT scan images used for training and
+        validating the YOLOv8 deep learning classification model.
+    </p>
+
+    <div class="table-responsive mt-4">
+        <table class="table table-bordered align-middle text-center">
+            <thead class="table-light">
+                <tr>
+                    <th>Class Name</th>
+                    <th>Train Images</th>
+                    <th>Validation Images</th>
+                    <th>Total Images</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cls, data in dataset_stats.items %}
+                <tr>
+                    <td class="fw-bold">{{ cls }}</td>
+                    <td>{{ data.train }}</td>
+                    <td>{{ data.val }}</td>
+                    <td class="fw-bold">{{ data.total }}</td>
+                </tr>
+                {% endfor %}
+                <tr class="table-secondary fw-bold">
+                    <td colspan="3">Grand Total</td>
+                    <td>{{ grand_total }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

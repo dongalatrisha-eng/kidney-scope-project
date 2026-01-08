@@ -1,0 +1,145 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <title>Kidney Abnormality Detection</title>
+
+    <style>
+        :root {
+            --primary-color: #1976d2;
+            --secondary-color: #4caf50;
+            --background-color: #f4f7fb;
+            --surface-color: #ffffff;
+            --text-color: #263238;
+            --muted-text: #607d8b;
+            --border-color: #e0e6ed;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            margin: 0;
+            padding-top: 90px;
+        }
+
+        /* ================= HEADER ================= */
+        .header {
+            background-color: #ffffff;
+            padding: 12px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-right: 12px;
+        }
+
+        .header-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .header-subtitle {
+            font-size: 0.75rem;
+            color: var(--muted-text);
+            margin-top: 2px;
+        }
+
+        /* ================= NAV ================= */
+        .nav-link {
+            display: inline-block;
+            margin: 0 6px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            color: var(--text-color);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+            background-color: var(--primary-color);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        /* ================= CARD / FORM ================= */
+        .form-container {
+            background-color: var(--surface-color);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<div class="header">
+    <div class="header-brand">
+        <i class="fas fa-x-ray header-icon"></i>
+        <div>
+            <div class="header-title">Kidney Abnormality Detection</div>
+            <div class="header-subtitle">
+                YOLOv8 Deep Learning • CT Image Analysis
+            </div>
+        </div>
+    </div>
+
+    <div class="nav">
+        <a class="nav-link" href="{% url 'index' %}">
+            <i class="fas fa-home me-1"></i> Home
+        </a>
+        <a class="nav-link" href="{% url 'UserLogin' %}">
+            <i class="fas fa-user me-1"></i> User Login
+        </a>
+        <a class="nav-link" href="{% url 'AdminLoginCheck' %}">
+            <i class="fas fa-user-shield me-1"></i> Admin Login
+        </a>
+        <a class="nav-link" href="{% url 'UserRegisterForm' %}">
+            <i class="fas fa-user-plus me-1"></i> Register
+        </a>
+    </div>
+</div>
+
+<!-- ================= PAGE CONTENT ================= -->
+<div class="content">
+    {% block contents %}
+    {% endblock %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

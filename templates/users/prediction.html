@@ -1,0 +1,150 @@
+{% extends 'users/userbase.html' %}
+{% load static %}
+{% block contents %}
+
+<style>
+    .prediction-card {
+        background-color: var(--surface-color);
+        border-radius: 12px;
+        padding: 35px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        border: 1px solid var(--border-color);
+        max-width: 700px;
+        margin: auto;
+    }
+
+    .prediction-title {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--primary-color);
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    .prediction-subtitle {
+        text-align: center;
+        color: var(--muted-text);
+        margin-bottom: 30px;
+        font-size: 0.95rem;
+    }
+
+    .upload-box {
+        border: 2px dashed var(--primary-color);
+        border-radius: 10px;
+        padding: 25px;
+        text-align: center;
+        background-color: #f8fbff;
+        margin-bottom: 25px;
+    }
+
+    .upload-box input[type="file"] {
+        margin-top: 10px;
+    }
+
+    .btn-predict {
+        background-color: var(--primary-color);
+        color: #fff;
+        font-weight: 700;
+        padding: 10px 25px;
+        border-radius: 6px;
+        border: none;
+    }
+
+    .btn-predict:hover {
+        background-color: #125aa0;
+    }
+
+    .result-card {
+        margin-top: 30px;
+        padding: 25px;
+        border-radius: 10px;
+        background-color: #f9fbfe;
+        border-left: 5px solid var(--primary-color);
+    }
+
+    .result-label {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--text-color);
+    }
+
+    .confidence-badge {
+        font-size: 0.95rem;
+        font-weight: 700;
+        padding: 6px 14px;
+        border-radius: 20px;
+        background-color: #e3f2fd;
+        color: var(--primary-color);
+    }
+
+    .preview-img {
+        margin-top: 20px;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        max-width: 100%;
+    }
+
+    .error-msg {
+        color: #d32f2f;
+        font-weight: 600;
+        text-align: center;
+        margin-top: 15px;
+    }
+</style>
+
+<div class="prediction-card">
+
+    <div class="prediction-title">
+        <i class="fas fa-x-ray me-2"></i> Kidney Abnormality Detection
+    </div>
+
+    <div class="prediction-subtitle">
+        Upload a kidney CT scan image to detect abnormalities using a deep learning model.
+    </div>
+
+    <!-- Upload Form -->
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="upload-box">
+            <i class="fas fa-upload fa-2x text-primary mb-2"></i><br>
+            <label class="fw-semibold">Select CT Image</label>
+            <input type="file" name="image" class="form-control mt-2" required>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-predict">
+                <i class="fas fa-brain me-1"></i> Predict
+            </button>
+        </div>
+    </form>
+
+    {% if error %}
+        <div class="error-msg">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    {% if prediction %}
+        <div class="result-card text-center">
+            <div class="result-label">
+                Prediction Result
+            </div>
+
+            <h4 class="mt-3 text-primary fw-bold">
+                {{ prediction }}
+            </h4>
+
+            <div class="mt-2">
+                <span class="confidence-badge">
+                    Confidence: {{ confidence }}%
+                </span>
+            </div>
+
+            <img src="/static/uploads/{{ image }}" class="preview-img mt-3" width="300">
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}
